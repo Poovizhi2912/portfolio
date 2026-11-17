@@ -1,0 +1,42 @@
+import { site } from '../config/site'
+import { ArrowIcon, CodeIcon, CubeIcon, GithubIcon, LinkedinIcon, MailIcon, PaletteIcon, ProfileIcon } from './Icons'
+
+const icons = { code: CodeIcon, cube: CubeIcon, palette: PaletteIcon }
+
+export function About() {
+  const mail = `mailto:${site.contact.email}?subject=${encodeURIComponent(site.contact.subject)}`
+  return (
+    <section id="about" className="about" aria-labelledby="about-title">
+      <p className="sectionNo"><span>02</span></p>
+      <h2 id="about-title" className="display">About</h2>
+      <p className="intro">{site.intro}</p>
+      <ul className="skills">
+        {site.skills.map((s) => {
+          const Icon = icons[s.icon]
+          return (
+            <li key={s.title}>
+              <Icon width={30} height={30} className="skillIcon" />
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.detail}</p>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <hr className="rule" />
+      <div id="contact" className="contactRow">
+        <a className="touch" href={mail}>
+          <span>Get in touch</span>
+          <span className="touchArrow" aria-hidden><ArrowIcon width={18} height={18} /></span>
+        </a>
+      </div>
+      <ul className="socials" aria-label="Social links">
+        <li><a href={site.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><GithubIcon width={22} height={22} /></a></li>
+        <li><a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><LinkedinIcon width={22} height={22} /></a></li>
+        <li><a href={site.socials.profile} target="_blank" rel="noopener noreferrer" aria-label="Professional profile (opens in a new tab)"><ProfileIcon width={22} height={22} /></a></li>
+        <li><a href={mail} aria-label={`Email ${site.contact.email}`}><MailIcon width={22} height={22} /></a></li>
+      </ul>
+    </section>
+  )
+}
