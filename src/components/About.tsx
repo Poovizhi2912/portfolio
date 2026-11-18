@@ -34,7 +34,6 @@ export function About() {
       <ul className="socials" aria-label="Social links">
         <li><a href={site.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><GithubIcon width={22} height={22} /></a></li>
         <li><a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><LinkedinIcon width={22} height={22} /></a></li>
-        <li><a href={site.socials.profile} target="_blank" rel="noopener noreferrer" aria-label="Professional profile (opens in a new tab)"><ProfileIcon width={22} height={22} /></a></li>
         <li><a href={mail} aria-label={`Email ${site.contact.email}`}><MailIcon width={22} height={22} /></a></li>
       </ul>
     </section>

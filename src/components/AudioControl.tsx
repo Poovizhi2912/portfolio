@@ -1,5 +1,5 @@
-import { audioStore, setVolume, toggleAudio, toggleMute } from '../audio/audio'
-import { MuteIcon, PauseIcon, PlayIcon, VolumeIcon } from './Icons'
+import { audioStore, toggleMute } from '../audio/audio'
+import { MuteIcon, VolumeIcon } from './Icons'
 
 /** Minimal music control inside the header: play/pause, mute, volume, and a subtle "playing" indicator. */
 export function AudioControl() {

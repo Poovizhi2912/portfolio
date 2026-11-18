@@ -28,12 +28,12 @@ export const site = {
     { icon: 'palette', title: 'Product Thinking', detail: 'Design, Build, Iterate' },
   ] as const,
   contact: {
-    email: (env.VITE_CONTACT_EMAIL as string | undefined) || 'hello@example.com',
+    email: (env.VITE_CONTACT_EMAIL as string | undefined) || 'poovizhirajakumaran99@gmail.com',
     subject: 'Hello Poovizhi',
   },
   socials: {
-    github: (env.VITE_GITHUB_URL as string | undefined) || 'https://github.com/',
-    linkedin: (env.VITE_LINKEDIN_URL as string | undefined) || 'https://www.linkedin.com/',
+    github: (env.VITE_GITHUB_URL as string | undefined) || 'https://gitea.com/Poovizhi99/poovizhi-portfolio',
+    linkedin: (env.VITE_LINKEDIN_URL as string | undefined) || 'https://www.linkedin.com/feed/',
     profile: (env.VITE_PROFILE_URL as string | undefined) || 'https://dribbble.com/',
   },
   /** Set to an external URL to make "VIEW ALL PROJECTS" leave the page; otherwise it scrolls to #showcase. */
