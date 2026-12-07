@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-theme="light" class="is-preloading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Poovizhi — React developer building elegant, interactive and meaningful digital experiences." />
+    <meta name="theme-color" content="#cfe8f7" />
+    <title>Poovizhi — React Developer</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style>html.is-preloading,html.is-preloading body{overflow:hidden}#preloader{z-index:10000;background:#071428;position:fixed;inset:0}</style>
+    <script>
+      // Apply the stored theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+      document.documentElement.dataset.preloadStart = String(performance.now());
+    </script>
+    <script type="module" crossorigin src="/assets/index-xSSPwvtq.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BbglSakE.css">
+  </head>
+  <body>
+    <div id="preloader" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Loading Poovizhi">
+      <div class="pl-lockup">
+        <div class="pl-flower" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <i></i>
+        </div>
+        <p class="pl-name">Poovizhi</p>
+        <p class="pl-kicker">LOADING</p>
+        <div class="pl-track" aria-hidden="true"><span class="pl-fill"></span></div>
+        <p class="pl-pct">0%</p>
+      </div>
+    </div>
+    <div id="root" inert></div>
+    <script>
+      (function () {
+        var fill = document.querySelector('.pl-fill');
+        var pct = document.querySelector('.pl-pct');
+        var bar = document.getElementById('preloader');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var tasks = { data: 0, scene: 0 };
+        var target = 0;
+        var shown = 0;
+        var last = -1;
+        var settled = false;
+        var lastNow = performance.now();
+
+        function retarget() {
+          target = (tasks.data * 0.5 + tasks.scene * 0.5) * 100;
+        }
+
+        window.__preloadProgress = function (part, value) {
+          if (part !== 'data' && part !== 'scene') return;
+          var v = Math.max(0, Math.min(1, Number(value) || 0));
+          if (v > tasks[part]) tasks[part] = v;
+          retarget();
+        };
+
+        function paint(n) {
+          var clamped = Math.max(0, Math.min(100, n));
+          var r = Math.round(clamped);
+          if (fill) fill.style.transform = 'scaleX(' + clamped / 100 + ')';
+          if (r === last) return;
+          last = r;
+          if (pct) pct.textContent = r + '%';
+          if (bar) bar.setAttribute('aria-valuenow', String(r));
+        }
+
+        function settle() {
+          if (settled) return;
+          settled = true;
+          paint(100);
+          document.documentElement.dataset.preloadSettled = '1';
+          document.dispatchEvent(new Event('preload-settled'));
+        }
+
+        // Don't trap the page if a model or the scene never resolves.
+        window.setTimeout(function () {
+          tasks.data = 1;
+          tasks.scene = 1;
+          retarget();
+        }, 20000);
+
+        function frame(now) {
+          if (settled) return;
+          var dt = Math.min(48, now - lastNow);
+          lastNow = now;
+          if (reduce) shown = target;
+          else if (shown < target) shown = Math.min(target, shown + (dt / 1000) * 72);
+          paint(shown);
+          if (tasks.data >= 1 && tasks.scene >= 1 && shown >= 99.9) settle();
+          else requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
+    </script>
+  </body>
+</html>
