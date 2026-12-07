@@ -1,5 +1,5 @@
 import { site } from '../config/site'
-import { ArrowIcon, CodeIcon, CubeIcon, GithubIcon, LinkedinIcon, MailIcon, PaletteIcon, ProfileIcon } from './Icons'
+import { ArrowIcon, CodeIcon, CubeIcon, GithubIcon, LinkedinIcon, MailIcon, PaletteIcon } from './Icons'
 
 const icons = { code: CodeIcon, cube: CubeIcon, palette: PaletteIcon }
 
