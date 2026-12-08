@@ -1,5 +1,37 @@
 /* ───────── Tablet (stacked: scene on top, content in two columns) ───────── */
 @media (max-width: 1099px) {
+  .hero--showcase {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'header'
+      'stage'
+      'showcase';
+    padding-bottom: 24px;
+  }
+
+  .showcaseBody {
+    min-height: 0;
+  }
+
+  .detailCard {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    margin-top: 20px;
+    animation-name: rise;
+  }
+
+  .orbitPill--status {
+    left: 6%;
+    top: 62%;
+  }
+
+  .orbitTile--react {
+    right: 6%;
+    top: 64%;
+  }
   .hero {
     min-height: 0;
     padding: 0 var(--pad) 48px;

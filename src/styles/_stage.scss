@@ -95,3 +95,75 @@
 .devHint code {
   font-size: 11px;
 }
+
+/* ── Floating glass orbit badges on the stage ── */
+.stageOrbits {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+
+}
+
+.orbitPill,
+.orbitTile {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  animation: orbitFloat 4.8s ease-in-out infinite;
+  animation-delay: var(--orbit-d, 0ms);
+}
+
+.orbitTile {
+  background: none; 
+  border:none;     
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--accent-text);
+}
+
+.orbitTile--cube {
+  left: 12%;
+  top: 18%;
+}
+
+.orbitPill--status {
+  background: color-mix(in srgb, var(--surface) 88%, white);
+  border: 1px solid color-mix(in srgb, white 65%, transparent); 
+  left: 35.2%;
+  top: 65.5%;
+}
+
+.orbitPill--role {
+  right: 10%;
+  top: 14%;
+}
+
+.orbitTile--react {
+  right: 37%;
+  top: calc(35% + 10px);
+}
+
+.statusDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3ecf6e;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #3ecf6e 28%, transparent);
+}
+
+.orbitStar {
+  color: #f5a623;
+  font-size: 13px;
+}

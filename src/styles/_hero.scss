@@ -36,6 +36,7 @@
   }
 }
 
+
 .display {
   margin-top: 10px;
   font-family: var(--font-serif);
@@ -61,4 +62,23 @@
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--muted);
+}
+
+.hero--showcase {
+  max-height: none;
+  min-height: 100vh;
+  grid-template-columns: minmax(300px, 34%) 1fr;
+  grid-template-areas:
+    'header header header'
+    'showcase stage stage';
+  align-content: start;
+  row-gap: 8px;
+
+  .header {
+    grid-area: header;
+  }
+
+  .script {
+    display: none;
+  }
 }

@@ -80,6 +80,19 @@ export const VolumeIcon = (p: P) => (
 export const MuteIcon = (p: P) => (
   <svg {...base(p)}><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" /><path d="m16 9.5 5 5m0-5-5 5" /></svg>
 )
+export const ReactIcon = (p: P) => (
+  <svg width={24} height={24} viewBox="-11.5 -10.23174 23 20.46348" aria-hidden focusable={false} fill="currentColor" {...p}>
+    <circle r="2.05" />
+    <g stroke="currentColor" fill="none" strokeWidth="1.1">
+      <ellipse rx="11" ry="4.2" />
+      <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+      <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+    </g>
+  </svg>
+)
+export const ExternalLinkIcon = (p: P) => (
+  <svg {...base(p)}><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+)
 export const FlowerIcon = (p: P) => (
   <svg width={22} height={22} viewBox="-12 -12 24 24" aria-hidden focusable={false} {...p}>
     <g fill="currentColor">

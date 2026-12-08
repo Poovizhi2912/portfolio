@@ -1,9 +1,16 @@
+import type { MouseEvent } from 'react'
 import { projects, site } from '../config/site'
+import { openShowcase } from '../lib/viewMode'
 import { ArrowIcon } from './Icons'
 import { ProjectCard } from './ProjectCard'
 
 export function Projects() {
   const all = site.allProjectsUrl
+  const onViewAll = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (all) return
+    e.preventDefault()
+    openShowcase()
+  }
   return (
     <section id="projects" className="projects" aria-labelledby="projects-title">
       <h2 id="projects-title" className="display">
@@ -14,7 +21,8 @@ export function Projects() {
       </ul>
       <a
         className="viewAll"
-        href={all ?? '#showcase'}
+        href={all ?? '#'}
+        onClick={onViewAll}
         {...(all ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
         View all projects

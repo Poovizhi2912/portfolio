@@ -58,11 +58,6 @@ export function Stage() {
   const gl = supported && state.webgl
   const loading = gl && state.character === 'loading'
   const missing = gl && state.character === 'missing'
-  useEffect(() => {
-    console.log('contexdsdsdt menu prevented');
-
-  }, [el]);
-
   return (
     <div ref={setEl} className={`stage${gl ? '' : ' noGL'}${gl && !loading ? ' ready' : ''}`} aria-hidden={gl ? true : undefined} >
       {/* Static backdrop: also the complete fallback when WebGL is unavailable or the scene fails. */}

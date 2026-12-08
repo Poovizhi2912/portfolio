@@ -1,34 +1,58 @@
+import { useState } from 'react'
 import { credits, projects } from '../config/site'
-import { ArrowIcon } from './Icons'
+import { ProjectDetailCard } from './ProjectDetailCard'
 import { ProjectThumb } from './ProjectThumb'
 
-/** Optional "view all" target on the same page (no tabs). Also the anchor target for cards without a URL. */
 export function Showcase() {
+  const [activeId, setActiveId] = useState(projects[0]?.id ?? '')
+  const activeIndex = Math.max(0, projects.findIndex((p) => p.id === activeId))
+  const active = projects[activeIndex]
+
   return (
     <>
       <section id="showcase" className="showcase" aria-labelledby="showcase-title">
         <h2 id="showcase-title" className="eyebrow">All projects</h2>
-        <ul className="showGrid">
-          {projects.map((p) => (
-            <li key={p.id} id={`project-${p.id}`}>
-              <div className="showThumb"><ProjectThumb project={p} /></div>
-              <h3>{p.title}</h3>
-              <p>{p.description}</p>
-              {p.url && (
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="showLink">
-                  Visit project <ArrowIcon width={14} height={14} />
-                  <span className="srOnly"> (opens in a new tab)</span>
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
+
+        <div className="showcaseBody">
+          <ul
+            className="showcaseList"
+            onMouseLeave={() => setActiveId(projects[0]?.id ?? '')}
+          >
+            {projects.map((p) => {
+              const selected = p.id === activeId
+              return (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    className={`showcaseRow${selected ? ' isActive' : ''}`}
+                    onMouseEnter={() => setActiveId(p.id)}
+                    onFocus={() => setActiveId(p.id)}
+                  >
+                    <span className="showcaseRowThumb">
+                      <ProjectThumb project={p} />
+                    </span>
+                    <span className="showcaseRowText">
+                      <span className="showcaseRowTitle">{p.title}</span>
+                      <span className="showcaseRowDesc">{p.subtitle ?? p.description}</span>
+                    </span>
+                    {selected && <span className="showcaseSelected">Selected</span>}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+
+          <ProjectDetailCard project={active} index={activeIndex} total={projects.length} />
+        </div>
       </section>
-      <footer className="footer">
+
+      <footer className="footer showcaseFooter">
         <p>© {new Date().getFullYear()} Poovizhi</p>
         <ul>
           {credits.map((c) => (
-            <li key={c.url}><a href={c.url} target="_blank" rel="noopener noreferrer">{c.label}</a></li>
+            <li key={c.url}>
+              <a href={c.url} target="_blank" rel="noopener noreferrer">{c.label}</a>
+            </li>
           ))}
         </ul>
       </footer>
