@@ -236,31 +236,32 @@
   background: color-mix(in srgb, var(--pink) 35%, transparent);
 }
 
-/* ── Hover detail card (center overlay) ── */
+/* ── Hover detail card ── */
 .detailCard {
   position: absolute;
-  left: 350px;
-  top: 280px;
+  left: clamp(280px, 52%, 520px);
+  top: 50%;
   transform: translateY(-50%);
   width: min(440px, calc(100vw - var(--pad) * 2 - 340px));
-  z-index: 200;
+  z-index: 12;
   padding: 18px 18px 16px;
   border-radius: 22px;
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--surface) 92%, white);
   backdrop-filter: blur(16px);
   box-shadow: 0 28px 60px -24px color-mix(in srgb, var(--accent-text) 35%, transparent);
-  // animation: detailIn 0.45s var(--ease) backwards;
+  animation: detailIn 0.45s var(--ease) backwards;
   pointer-events: auto;
 }
 
-:is(.showcaseBody--grid, .projectsBody) .detailCard {
+.detailCard--anchored {
   position: fixed;
-  // left: 50%;
-  // top: 50%;
+  top: 0;
+  left: 0;
+  transform: none;
   width: min(440px, calc(100vw - 40px));
-  z-index: 40;
-  animation-name: detailInFixed;
+  z-index: 600;
+  animation: detailInAnchored 0.35s var(--ease) backwards;
 }
 
 @keyframes detailIn {
@@ -275,15 +276,15 @@
   }
 }
 
-@keyframes detailInFixed {
+@keyframes detailInAnchored {
   from {
     opacity: 0;
-    transform: translate(-50%, -48%) scale(0.97);
+    transform: translateY(8px) scale(0.98);
   }
 
   to {
     opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    transform: none;
   }
 }
 

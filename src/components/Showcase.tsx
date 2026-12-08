@@ -2,14 +2,14 @@ import type { CSSProperties } from 'react'
 import { credits, projects } from '../config/site'
 import { closeShowcase } from '../lib/viewMode'
 import { ArrowIcon } from './Icons'
-import { ProjectHoverPopup } from './ProjectHoverPopup'
+import { ProjectHoverPopup, type ProjectHoverApi } from './ProjectHoverPopup'
 import { ProjectThumb } from './ProjectThumb'
 
 /**
  * Project grid (`#project-{id}` anchors). Use `expanded` when opened via View all projects.
  */
 export function Showcase({ expanded = false }: { expanded?: boolean }) {
-  const grid = (hover?: { onEnter: (id: string) => void; isActive: (id: string) => boolean }) => (
+  const grid = (hover?: ProjectHoverApi) => (
     <ul
       className="showGrid"
       style={{ '--show-count': projects.length } as CSSProperties}
@@ -21,8 +21,8 @@ export function Showcase({ expanded = false }: { expanded?: boolean }) {
             key={p.id}
             id={`project-${p.id}`}
             className={active ? 'isHover' : undefined}
-            onMouseEnter={hover ? () => hover.onEnter(p.id) : undefined}
-            onFocus={hover ? () => hover.onEnter(p.id) : undefined}
+            onMouseEnter={hover ? (e) => hover.onEnter(p.id, e.currentTarget) : undefined}
+            onFocus={hover ? (e) => hover.onEnter(p.id, e.currentTarget) : undefined}
             tabIndex={hover ? 0 : undefined}
           >
             {active && <span className="showcaseSelected">Selected</span>}

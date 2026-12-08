@@ -1,19 +1,33 @@
+import { forwardRef, type CSSProperties } from 'react'
 import type { Project } from '../config/site'
 import { CodeIcon, ExternalLinkIcon } from './Icons'
 import { ProjectThumb } from './ProjectThumb'
 
-/** Glass project detail panel (hover card in showcase gallery). */
-export function ShowcaseCard({
-  project,
-  index,
-  total,
-  onBack,
-}: {
+type ShowcaseCardProps = {
   project: Project | undefined
   index: number
   total: number
   onBack?: () => void
-}) {
+  className?: string
+  style?: CSSProperties
+  onMouseEnter?: () => void
+  onMouseLeave?: () => void
+}
+
+/** Glass project detail panel (hover card). */
+export const ShowcaseCard = forwardRef<HTMLElement, ShowcaseCardProps>(function ShowcaseCard(
+  {
+    project,
+    index,
+    total,
+    onBack,
+    className,
+    style,
+    onMouseEnter,
+    onMouseLeave,
+  },
+  ref,
+) {
   if (!project) return null
 
   const tags = project.tags?.length ? project.tags : ['React']
@@ -22,7 +36,14 @@ export function ShowcaseCard({
     : [project.description]
 
   return (
-    <article className="detailCard" aria-live="polite">
+    <article
+      ref={ref}
+      className={['detailCard', className].filter(Boolean).join(' ')}
+      style={style}
+      aria-live="polite"
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+    >
       <header className="detailHead">
         <h3 className="detailTitle">{project.title}</h3>
         {project.subtitle && <p className="detailSub">{project.subtitle}</p>}
@@ -73,4 +94,4 @@ export function ShowcaseCard({
       </footer>
     </article>
   )
-}
+})

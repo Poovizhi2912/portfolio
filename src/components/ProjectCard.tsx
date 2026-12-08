@@ -12,7 +12,7 @@ export function ProjectCard({
   project: Project
   index: number
   selected?: boolean
-  onHover?: () => void
+  onHover?: (anchor: HTMLElement) => void
 }) {
   const external = !!project.url
   return (
@@ -20,8 +20,8 @@ export function ProjectCard({
       <a
         className={`card${selected ? ' isActive' : ''}`}
         href={project.url ?? `#project-${project.id}`}
-        onMouseEnter={onHover}
-        onFocus={onHover}
+        onMouseEnter={(e) => onHover?.(e.currentTarget)}
+        onFocus={(e) => onHover?.(e.currentTarget)}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
         {selected && <span className="showcaseSelected cardSelected">Selected</span>}

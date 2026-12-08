@@ -26,7 +26,7 @@ export function Projects() {
                 project={p}
                 index={i}
                 selected={api.isActive(p.id)}
-                onHover={() => api.onEnter(p.id)}
+                onHover={(el) => api.onEnter(p.id, el)}
               />
             ))}
           </ul>
