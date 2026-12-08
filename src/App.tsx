@@ -5,14 +5,13 @@ import { Header } from './components/Header'
 import { Projects } from './components/Projects'
 import { Showcase } from './components/Showcase'
 import { Stage } from './components/Stage'
+import { StageOrbits } from './components/StageOrbits'
 import { site } from './config/site'
 import { viewModeStore } from './lib/viewMode'
 import "./styles/main.scss";
-import { StageOrbits } from './components/StageOrbits'
 
 export default function App() {
-  const view = viewModeStore.use()
-  const showcase = view === 'showcase'
+  const showcaseOpen = viewModeStore.use() === 'showcase'
 
   return (
     <>
@@ -23,20 +22,16 @@ export default function App() {
       <div id="announce" className="srOnly" role="status" aria-live="polite" />
       <a className="skip" href="#projects">Skip to content</a>
       <main id="top">
-        <div className={`hero${showcase ? ' hero--showcase' : ''}`}>
+        <div className="hero">
           <Stage />
           <StageOrbits />
           <CornerBlooms />
           <Header />
-          {!showcase && (
-            <>
-              <Projects />
-              <p className="script" aria-hidden>{site.tagline}</p>
-              <About />
-            </>
-          )}
-          {showcase && <Showcase />}
+          <Projects />
+          <p className="script" aria-hidden>{site.tagline}</p>
+          <About />
         </div>
+        {showcaseOpen && <Showcase expanded />}
       </main>
     </>
   )

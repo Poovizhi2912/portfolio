@@ -45,50 +45,9 @@ export const site = {
 } as const
 
 export const projects: Project[] = [
-  {
-    id: 'pinky-ponky',
-    title: 'Pinky-Ponky',
-    subtitle: 'Real-time chat experience',
-    description: 'Real time chat application',
-    art: 'house',
-    url: 'https://pinky-ponky.vercel.app/',
-    image: './Chat Application.jpg',
-    tags: ['React', 'Firebase', 'Tailwind'],
-    features: [
-      'Live messaging with presence indicators',
-      'Responsive layout for mobile and desktop',
-      'Smooth transitions between chat rooms',
-    ],
-    repoUrl: 'https://github.com/Poovizhi2912',
-  },
-  {
-    id: 'greenshop',
-    title: 'GreenShop',
-    subtitle: 'Online plant marketplace',
-    description: 'Online plant store',
-    art: 'house',
-    url: 'https://pinky-ponky.vercel.app/',
-    image: './Plants application.jpg',
-    tags: ['React', 'TypeScript', 'CSS'],
-    features: [
-      'Browse and filter plant catalog',
-      'Cart and checkout flow',
-      'Accessible product detail pages',
-    ],
-  },
-  {
-    id: 'bim-components',
-    title: 'BIM Components',
-    subtitle: 'Reusable UI component library',
-    description: 'Component Library',
-    art: 'arch',
-    tags: ['React', 'Storybook', 'Three.js'],
-    features: [
-      'Documented building-blocks for BIM apps',
-      'Themeable tokens and layout primitives',
-      'Ready for 3D viewport integrations',
-    ],
-  },
+  { id: 'pinky-ponky', title: 'Pinky-Ponky', description: 'Real time chat application', art: 'house',url:"https://pinky-ponky.vercel.app/",image:"./Chat Application.jpg" },
+  { id: 'greenshop', title: 'GreenShop', description: 'Online plant store', art: 'house',url:"https://pinky-ponky.vercel.app/",image:"./Plants application.jpg" },
+  { id: 'bim-components', title: 'BIM Components', description: 'Component Library', art: 'arch' },
 ]
 
 export const credits = [

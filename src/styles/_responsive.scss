@@ -1,12 +1,7 @@
 /* ───────── Tablet (stacked: scene on top, content in two columns) ───────── */
 @media (max-width: 1099px) {
-  .hero--showcase {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      'header'
-      'stage'
-      'showcase';
-    padding-bottom: 24px;
+  .showcaseWrap--expanded .showGrid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
   }
 
   .showcaseBody {
