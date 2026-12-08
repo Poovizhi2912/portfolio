@@ -7,13 +7,16 @@ function read(): Theme {
     const t = localStorage.getItem('theme')
     if (t === 'light' || t === 'dark') return t
   } catch { /* storage unavailable */ }
-  return 'light' // default theme is the light sky
+  const onDoc = document.documentElement.getAttribute('data-theme')
+  if (onDoc === 'light' || onDoc === 'dark') return onDoc
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
 export const themeStore = createStore<Theme>(read())
 
 function apply(t: Theme) {
   document.documentElement.setAttribute('data-theme', t)
+  document.documentElement.style.backgroundColor = t === 'dark' ? '#071230' : '#cfe6f5'
   const meta = document.querySelector('meta[name="theme-color"]')
   meta?.setAttribute('content', t === 'dark' ? '#071230' : '#cfe8f7')
 }

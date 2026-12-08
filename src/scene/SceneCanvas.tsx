@@ -47,7 +47,7 @@ export default function SceneCanvas({ stage, active }: Props) {
       }}
       aria-hidden="true" // decorative: keep the 3D canvas out of the accessibility tree
       style={{ pointerEvents: 'none' }}
-
+     
     >
       <PaletteProvider>
         <CameraRig />

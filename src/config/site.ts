@@ -41,10 +41,8 @@ export const site = {
 } as const
 
 export const projects: Project[] = [
-  { id: 'pinky-ponky', title: 'Pinky-Ponky', description: 'Real time chat application', art: 'house',url:"https://pinky-ponky.vercel.app/" },
-  { id: 'aqua-scaping', title: 'Aqua Scaping App', description: 'Interactive Web App', art: 'aqua' },
-  { id: 'fire-safety', title: 'Fire Safety Simulator', description: '3D Simulation Tool', art: 'fire' },
-  { id: 'rack-configurator', title: 'Rack Configurator', description: 'Product Configurator', art: 'rack' },
+  { id: 'pinky-ponky', title: 'Pinky-Ponky', description: 'Real time chat application', art: 'house',url:"https://pinky-ponky.vercel.app/",image:"./Chat Application.jpg" },
+  { id: 'greenshop', title: 'GreenShop', description: 'Online plant store', art: 'house',url:"https://pinky-ponky.vercel.app/",image:"./Plants application.jpg" },
   { id: 'bim-components', title: 'BIM Components', description: 'Component Library', art: 'arch' },
 ]
 

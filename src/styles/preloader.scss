@@ -1,5 +1,10 @@
 @import '@fontsource/instrument-serif/latin-400-italic.css';
 
+html.is-preloading,
+html.is-preloading body {
+  overflow: hidden;
+}
+
 #preloader {
   position: fixed;
   inset: 0;

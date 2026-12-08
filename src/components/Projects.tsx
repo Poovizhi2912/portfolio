@@ -17,7 +17,8 @@ export function Projects() {
         href={all ?? '#showcase'}
         {...(all ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
-        View all projects <ArrowIcon width={14} height={14} />
+        View all projects
+        <span className="touchArrow" aria-hidden><ArrowIcon width={18} height={18} /></span>
       </a>
     </section>
   )
