@@ -1,0 +1,28 @@
+/* ───────── Sky (cross-faded between themes) ───────── */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.sky::before, .sky::after { content: ''; position: absolute; inset: 0; transition: opacity var(--theme-t) var(--ease); }
+.sky::before {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 38%, rgba(255, 255, 255, 0.55), transparent 70%),
+    linear-gradient(180deg, #e2f1fa 0%, #d2e8f6 42%, #bcdcf1 78%, #b2d6ee 100%);
+}
+.sky::after {
+  opacity: 0;
+  background:
+    radial-gradient(1.2px 1.2px at 12% 14%, #fff, transparent), radial-gradient(1px 1px at 27% 32%, #cfe0ff, transparent),
+    radial-gradient(1.4px 1.4px at 41% 9%, #fff, transparent), radial-gradient(1px 1px at 58% 22%, #bcd2ff, transparent),
+    radial-gradient(1.3px 1.3px at 73% 12%, #fff, transparent), radial-gradient(1px 1px at 86% 28%, #cfe0ff, transparent),
+    radial-gradient(1px 1px at 93% 8%, #fff, transparent), radial-gradient(1.2px 1.2px at 6% 41%, #bcd2ff, transparent),
+    radial-gradient(1px 1px at 35% 55%, #fff, transparent), radial-gradient(1px 1px at 66% 47%, #cfe0ff, transparent),
+    radial-gradient(1px 1px at 20% 70%, #fff, transparent), radial-gradient(1.2px 1.2px at 80% 62%, #bcd2ff, transparent),
+    radial-gradient(ellipse 55% 45% at 50% 40%, rgba(40, 90, 200, 0.28), transparent 70%),
+    linear-gradient(180deg, #030a22 0%, #071a47 55%, #0a2358 100%);
+}
+:root[data-theme='dark'] .sky::after { opacity: 1; }
+:root[data-theme='dark'] .sky::before { opacity: 0; }
+
+.veil {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: var(--veil, 0);
+  background:
+    radial-gradient(ellipse 70% 62% at 50% 52%, rgba(255, 224, 238, 0.95), rgba(214, 190, 235, 0.7) 42%, rgba(36, 56, 130, 0.92) 100%);
+}

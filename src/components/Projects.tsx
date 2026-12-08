@@ -6,9 +6,8 @@ export function Projects() {
   const all = site.allProjectsUrl
   return (
     <section id="projects" className="projects" aria-labelledby="projects-title">
-      <p className="sectionNo"><span>01</span></p>
       <h2 id="projects-title" className="display">
-        Projects <sup aria-label={`${projects.length} projects`}>{String(projects.length).padStart(2, '0')}</sup>
+        Projects
       </h2>
       <ul className="cardList">
         {projects.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}

@@ -32,7 +32,7 @@ export const site = {
     subject: 'Hello Poovizhi',
   },
   socials: {
-    github: (env.VITE_GITHUB_URL as string | undefined) || 'https://gitea.com/Poovizhi99/poovizhi-portfolio',
+    github: (env.VITE_GITHUB_URL as string | undefined) || 'https://github.com/Poovizhi2912',
     linkedin: (env.VITE_LINKEDIN_URL as string | undefined) || 'https://www.linkedin.com/feed/',
     profile: (env.VITE_PROFILE_URL as string | undefined) || 'https://dribbble.com/',
   },
@@ -41,7 +41,7 @@ export const site = {
 } as const
 
 export const projects: Project[] = [
-  { id: 'karthik-homes', title: 'Karthik Homes', description: 'Real Estate Website', art: 'house' },
+  { id: 'pinky-ponky', title: 'Pinky-Ponky', description: 'Real time chat application', art: 'house',url:"https://pinky-ponky.vercel.app/" },
   { id: 'aqua-scaping', title: 'Aqua Scaping App', description: 'Interactive Web App', art: 'aqua' },
   { id: 'fire-safety', title: 'Fire Safety Simulator', description: '3D Simulation Tool', art: 'fire' },
   { id: 'rack-configurator', title: 'Rack Configurator', description: 'Product Configurator', art: 'rack' },

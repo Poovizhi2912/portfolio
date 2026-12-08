@@ -1,0 +1,51 @@
+.audio {
+  display: flex; align-items: center; height: 50px; padding: 0 6px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+
+.audioBtn {
+  position: relative; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: transparent; transition: background 0.25s;
+
+  &:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+}
+
+.audioPlay {
+  width: auto; padding: 0 10px 0 11px; border-radius: 999px; gap: 8px; display: flex; align-items: center;
+}
+
+.bars {
+  display: inline-flex; align-items: flex-end; gap: 2px; height: 14px;
+
+  i { display: block; width: 2.5px; height: 4px; border-radius: 2px; background: var(--pink-strong); opacity: 0.55; transition: height 0.3s, opacity 0.3s; }
+
+  &.on i {
+    opacity: 1; animation: eq 1.1s ease-in-out infinite;
+
+    &:nth-child(2) { animation-delay: -0.35s; animation-duration: 0.9s; }
+    &:nth-child(3) { animation-delay: -0.7s; animation-duration: 1.3s; }
+  }
+}
+
+.audioVol {
+  -webkit-appearance: none; appearance: none; width: 0; opacity: 0; margin: 0; height: 24px; background: transparent; cursor: pointer;
+  transition: width 0.35s var(--ease), opacity 0.25s, margin 0.35s var(--ease);
+}
+
+.audio:hover .audioVol, .audio:focus-within .audioVol {
+  width: 78px; opacity: 1; margin: 0 8px 0 2px;
+}
+
+.audioVol::-webkit-slider-runnable-track {
+  height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--text) 22%, transparent);
+}
+.audioVol::-moz-range-track {
+  height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--text) 22%, transparent);
+}
+.audioVol::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 13px; height: 13px; margin-top: -5px; border-radius: 50%;
+  background: var(--pink-strong); border: 0;
+}
+.audioVol::-moz-range-thumb {
+  width: 13px; height: 13px; border-radius: 50%; background: var(--pink-strong); border: 0;
+}

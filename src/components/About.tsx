@@ -7,7 +7,6 @@ export function About() {
   const mail = `mailto:${site.contact.email}?subject=${encodeURIComponent(site.contact.subject)}`
   return (
     <section id="about" className="about" aria-labelledby="about-title">
-      <p className="sectionNo"><span>02</span></p>
       <h2 id="about-title" className="display">About</h2>
       <p className="intro">{site.intro}</p>
       <ul className="skills">
