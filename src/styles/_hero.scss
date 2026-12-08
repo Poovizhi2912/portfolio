@@ -1,8 +1,9 @@
 /* ───────── Hero composition (desktop = primary reference) ───────── */
 .hero {
   position: relative;
-  min-height: max(100svh, 780px);
-  padding: clamp(96px, 11.5vh, 124px) var(--pad) clamp(36px, 5vh, 56px);
+  max-height: 100vh;
+  padding: 80px;
+  // padding: clamp(96px, 11.5vh, 124px) var(--pad) clamp(36px, 5vh, 56px);
   display: grid;
   grid-template-columns: minmax(310px, 28.4%) 1fr minmax(300px, 25%);
   grid-template-areas: 'projects stage about';
@@ -11,21 +12,53 @@
 }
 
 .script {
-  position: absolute; z-index: 2; left: 35.2%; top: 37.5%; width: 8%; min-width: 96px;
-  font-family: var(--font-script); font-size: clamp(20px, 1.75vw, 28px); line-height: 1.32;
-  color: var(--accent-text); opacity: 0.8; transform: rotate(-7deg); pointer-events: none; user-select: none;
+  position: absolute;
+  z-index: 2;
+  left: 35.2%;
+  top: 37.5%;
+  width: 8%;
+  min-width: 96px;
+  font-family: var(--font-script);
+  font-size: clamp(20px, 1.75vw, 28px);
+  line-height: 1.32;
+  color: var(--accent-text);
+  opacity: 0.8;
+  transform: rotate(-7deg);
+  pointer-events: none;
+  user-select: none;
   transition: transform 0.8s cubic-bezier(0.16, 0.8, 0.2, 1), opacity 0.6s ease;
 
-  &::after { content: '♡'; display: block; font-size: 0.8em; margin-top: 0.2em; }
-}
-
-.display {
-  font-family: var(--font-serif); font-weight: 400; font-size: clamp(54px, 5.2vw, 88px);
-  line-height: 1; letter-spacing: -0.022em;
-
-  sup {
-    font-size: 0.3em; letter-spacing: 0; color: var(--muted); vertical-align: top; position: relative; top: 0.35em; margin-left: 0.3em;
+  &::after {
+    content: '♡';
+    display: block;
+    font-size: 0.8em;
+    margin-top: 0.2em;
   }
 }
 
-.eyebrow { font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+.display {
+  margin-top: 10px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(35px, 5.2vw, 55px);
+  line-height: 1;
+  letter-spacing: -0.022em;
+
+  sup {
+    font-size: 0.3em;
+    letter-spacing: 0;
+    color: var(--muted);
+    vertical-align: top;
+    position: relative;
+    top: 0.35em;
+    margin-left: 0.3em;
+  }
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

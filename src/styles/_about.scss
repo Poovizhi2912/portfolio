@@ -4,7 +4,7 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  padding-top: clamp(40px, 7.2vh, 76px);
+  padding-top: 10px;
 
   >.intro {
     animation-delay: 0.12s;
@@ -23,7 +23,7 @@
 
 .intro {
   margin-top: clamp(18px, 3vh, 30px);
-  font-size: clamp(14.5px, 1.1vw, 17.5px);
+  font-size: clamp(12.5px, 1.1vw, 15.5px);
   line-height: 1.68;
   font-weight: 350;
   max-width: 36ch;
@@ -106,7 +106,7 @@
 }
 
 .socials {
-  margin-top: auto;
+  // margin-top: auto;
   padding-top: clamp(28px, 6vh, 56px);
   display: flex;
   gap: 28px;

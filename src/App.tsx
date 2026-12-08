@@ -26,7 +26,7 @@ export default function App() {
           <p className="script" aria-hidden>{site.tagline}</p>
           <About />
         </div>
-        <Showcase />
+        {/* <Showcase /> */}
       </main>
     </>
   )

@@ -9,9 +9,16 @@
 }
 
 .brand {
-  display: inline-flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 450; letter-spacing: 0.52em;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 18px;
+  font-weight: 450;
+  letter-spacing: 0.52em;
 
-  span { margin-right: -0.52em; }
+  span {
+    margin-right: -0.52em;
+  }
 }
 
 .brandFlower {
@@ -21,24 +28,49 @@
 }
 
 .miniNav {
-  display: none; gap: 22px; font-size: 14px; color: var(--muted);
+  display: none;
+  gap: 22px;
+  font-size: 14px;
+  color: var(--muted);
 
   a {
-    padding: 8px 2px; border-bottom: 1px solid transparent;
+    padding: 8px 2px;
+    border-bottom: 1px solid transparent;
 
-    &:hover { color: var(--text); border-bottom-color: var(--pink); }
+    &:hover {
+      color: var(--text);
+      border-bottom-color: var(--pink);
+    }
   }
 }
 
 .themeToggle {
-  width: 50px; height: 50px; display: grid; place-items: center; border-radius: 50%;
-  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
   transition: background 0.3s, transform 0.3s var(--ease);
 
-  &:hover { background: var(--surface-hover); transform: scale(1.06); }
+  &:hover {
+    background: var(--surface-hover);
+    transform: scale(1.06);
+  }
 
-  svg { transition: transform 0.5s var(--ease); }
-  &:hover svg { transform: rotate(25deg); }
+  svg {
+    transition: transform 0.5s var(--ease);
+  }
+
+  &:hover svg {
+    transform: rotate(25deg);
+  }
 }
 
-.headTools { display: flex; align-items: center; gap: 10px; }
+.headTools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
