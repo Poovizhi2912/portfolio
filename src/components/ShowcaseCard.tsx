@@ -33,12 +33,12 @@ export function ShowcaseCard({
         <div className="detailActions">
           {project.url && (
             <a href={project.url} target="_blank" rel="noopener noreferrer" className="detailBtn">
-              Live Demo <ExternalLinkIcon width={15} height={15} />
+              Live Demo <ExternalLinkIcon width={12} height={12} />
             </a>
           )}
           {project.repoUrl && (
             <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="detailBtn">
-              View Code <CodeIcon width={15} height={15} />
+              View Code <CodeIcon width={12} height={12} />
             </a>
           )}
         </div>

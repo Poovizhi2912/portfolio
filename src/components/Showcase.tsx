@@ -2,12 +2,45 @@ import type { CSSProperties } from 'react'
 import { credits, projects } from '../config/site'
 import { closeShowcase } from '../lib/viewMode'
 import { ArrowIcon } from './Icons'
+import { ProjectHoverPopup } from './ProjectHoverPopup'
 import { ProjectThumb } from './ProjectThumb'
 
 /**
  * Project grid (`#project-{id}` anchors). Use `expanded` when opened via View all projects.
  */
 export function Showcase({ expanded = false }: { expanded?: boolean }) {
+  const grid = (hover?: { onEnter: (id: string) => void; isActive: (id: string) => boolean }) => (
+    <ul
+      className="showGrid"
+      style={{ '--show-count': projects.length } as CSSProperties}
+    >
+      {projects.map((p) => {
+        const active = hover?.isActive(p.id) ?? false
+        return (
+          <li
+            key={p.id}
+            id={`project-${p.id}`}
+            className={active ? 'isHover' : undefined}
+            onMouseEnter={hover ? () => hover.onEnter(p.id) : undefined}
+            onFocus={hover ? () => hover.onEnter(p.id) : undefined}
+            tabIndex={hover ? 0 : undefined}
+          >
+            {active && <span className="showcaseSelected">Selected</span>}
+            <div className="showThumb"><ProjectThumb project={p} /></div>
+            <h3>{p.title}</h3>
+            <p>{p.subtitle ?? p.description}</p>
+            {p.url && (
+              <a href={p.url} target="_blank" rel="noopener noreferrer" className="showLink">
+                Visit project <ArrowIcon width={14} height={14} />
+                <span className="srOnly"> (opens in a new tab)</span>
+              </a>
+            )}
+          </li>
+        )
+      })}
+    </ul>
+  )
+
   const body = (
     <>
       <section
@@ -23,24 +56,13 @@ export function Showcase({ expanded = false }: { expanded?: boolean }) {
             </button>
           )}
         </div>
-        <ul
-          className="showGrid"
-          style={{ '--show-count': projects.length } as CSSProperties}
-        >
-          {projects.map((p) => (
-            <li key={p.id} id={`project-${p.id}`}>
-              <div className="showThumb"><ProjectThumb project={p} /></div>
-              <h3>{p.title}</h3>
-              <p>{p.subtitle ?? p.description}</p>
-              {p.url && (
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="showLink">
-                  Visit project <ArrowIcon width={14} height={14} />
-                  <span className="srOnly"> (opens in a new tab)</span>
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
+        {expanded ? (
+          <ProjectHoverPopup className="showcaseBody showcaseBody--grid" onBack={closeShowcase}>
+            {(api) => grid(api)}
+          </ProjectHoverPopup>
+        ) : (
+          grid()
+        )}
       </section>
       <footer className={`footer${expanded ? ' showcaseFooter' : ''}`}>
         <p>© {new Date().getFullYear()} Poovizhi</p>

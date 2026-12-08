@@ -73,7 +73,19 @@
 }
 
 .showGrid li {
+  position: relative;
   scroll-margin-top: 24px;
+  outline: none;
+  border-radius: 14px;
+  transition: opacity 0.35s var(--ease);
+}
+
+.showGrid:has(.isHover) li:not(.isHover) {
+  opacity: 0.55;
+}
+
+.showGrid li.isHover .showThumb {
+  box-shadow: var(--shadow-hover);
 }
 
 .showThumb {
@@ -128,6 +140,10 @@
   position: relative;
   margin-top: 20px;
   min-height: min(560px, 72vh);
+}
+
+.showcaseBody--grid {
+  min-height: min(320px, 42vh);
 }
 
 .showcaseList {
@@ -223,19 +239,28 @@
 /* ── Hover detail card (center overlay) ── */
 .detailCard {
   position: absolute;
-  left: clamp(280px, 52%, 520px);
-  top: 50%;
+  left: 350px;
+  top: 280px;
   transform: translateY(-50%);
   width: min(440px, calc(100vw - var(--pad) * 2 - 340px));
-  z-index: 12;
+  z-index: 200;
   padding: 18px 18px 16px;
   border-radius: 22px;
   border: 1px solid var(--border);
   background: color-mix(in srgb, var(--surface) 92%, white);
   backdrop-filter: blur(16px);
   box-shadow: 0 28px 60px -24px color-mix(in srgb, var(--accent-text) 35%, transparent);
-  animation: detailIn 0.45s var(--ease) backwards;
+  // animation: detailIn 0.45s var(--ease) backwards;
   pointer-events: auto;
+}
+
+:is(.showcaseBody--grid, .projectsBody) .detailCard {
+  position: fixed;
+  // left: 50%;
+  // top: 50%;
+  width: min(440px, calc(100vw - 40px));
+  z-index: 40;
+  animation-name: detailInFixed;
 }
 
 @keyframes detailIn {
@@ -247,6 +272,18 @@
   to {
     opacity: 1;
     transform: translateY(-50%) scale(1);
+  }
+}
+
+@keyframes detailInFixed {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
@@ -299,7 +336,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px;
+  padding: 2px 12px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;

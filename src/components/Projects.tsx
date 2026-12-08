@@ -3,6 +3,7 @@ import { projects, site } from '../config/site'
 import { openShowcase } from '../lib/viewMode'
 import { ArrowIcon } from './Icons'
 import { ProjectCard } from './ProjectCard'
+import { ProjectHoverPopup } from './ProjectHoverPopup'
 
 export function Projects() {
   const all = site.allProjectsUrl
@@ -16,9 +17,21 @@ export function Projects() {
       <h2 id="projects-title" className="display">
         Projects
       </h2>
-      <ul className="cardList">
-        {projects.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
-      </ul>
+      <ProjectHoverPopup className="projectsBody">
+        {(api) => (
+          <ul className="cardList">
+            {projects.map((p, i) => (
+              <ProjectCard
+                key={p.id}
+                project={p}
+                index={i}
+                selected={api.isActive(p.id)}
+                onHover={() => api.onEnter(p.id)}
+              />
+            ))}
+          </ul>
+        )}
+      </ProjectHoverPopup>
       <a
         className="viewAll"
         href={all ?? '#'}
