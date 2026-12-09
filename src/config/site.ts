@@ -35,6 +35,8 @@ export const site = {
     email: (env.VITE_CONTACT_EMAIL as string | undefined) || 'poovizhirajakumaran99@gmail.com',
     subject: 'Hello Poovizhi',
   },
+  /** Opens in a new tab (PDF or portfolio page). */
+  resumeUrl: (env.VITE_RESUME_URL as string | undefined) || '/resume.pdf',
   socials: {
     github: (env.VITE_GITHUB_URL as string | undefined) || 'https://github.com/Poovizhi2912',
     linkedin: (env.VITE_LINKEDIN_URL as string | undefined) || 'https://www.linkedin.com/feed/',

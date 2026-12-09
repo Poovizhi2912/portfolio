@@ -19,9 +19,11 @@ export default function App() {
       <a className="skip" href="#projects">Skip to content</a>
       <main id="top">
         <div className="hero">
-          <Stage />
-          <StageOrbits />
-          <CornerBlooms />
+          <div className="stageShell">
+            <Stage />
+            <StageOrbits />
+            <CornerBlooms />
+          </div>
           <Header />
           <Projects />
           <p className="script" aria-hidden>{site.tagline}</p>

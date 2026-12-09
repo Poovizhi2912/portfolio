@@ -68,6 +68,9 @@
 
 .contactRow {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
 }
 
 .touch {
@@ -103,6 +106,35 @@
 
 .touch:hover .touchArrow {
   transform: translateX(3px);
+}
+
+.touch--outline {
+  gap: 12px;
+  padding: 10px 20px;
+  font-size: 16px;
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  box-shadow: none;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, var(--surface-hover) 75%, transparent);
+    border-color: color-mix(in srgb, var(--line) 90%, transparent);
+    box-shadow: var(--shadow);
+  }
+}
+
+.touchIcon {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  transition: color 0.3s, transform 0.35s var(--ease);
+}
+
+.touch--outline:hover .touchIcon,
+.touch--outline:focus-visible .touchIcon {
+  color: var(--accent-text);
+  transform: translate(2px, -1px);
 }
 
 .socials {

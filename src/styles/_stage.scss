@@ -1,3 +1,8 @@
+/* Desktop: wrapper is layout-transparent (no visual/layout change). */
+.stageShell {
+  display: contents;
+}
+
 /* ── Stage (3D canvas area): never a visible panel ── */
 .stage {
   position: absolute;
@@ -102,7 +107,6 @@
   inset: 0;
   z-index: 3;
   pointer-events: none;
-
 }
 
 .orbitPill,

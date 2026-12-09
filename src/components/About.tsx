@@ -1,5 +1,5 @@
 import { site } from '../config/site'
-import { ArrowIcon, CodeIcon, CubeIcon, GithubIcon, LinkedinIcon, MailIcon, PaletteIcon } from './Icons'
+import { ArrowIcon, CodeIcon, CubeIcon, ExternalLinkIcon, GithubIcon, LinkedinIcon, MailIcon, PaletteIcon } from './Icons'
 
 const icons = { code: CodeIcon, cube: CubeIcon, palette: PaletteIcon }
 
@@ -28,6 +28,16 @@ export function About() {
         <a className="touch" href={mail}>
           <span>Get in touch</span>
           <span className="touchArrow" aria-hidden><ArrowIcon width={18} height={18} /></span>
+        </a>
+        <a
+          className="touch touch--outline"
+          href={site.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>View resume</span>
+          <span className="touchIcon" aria-hidden><ExternalLinkIcon width={18} height={18} /></span>
+          <span className="srOnly"> (opens in a new tab)</span>
         </a>
       </div>
       <ul className="socials" aria-label="Social links">
