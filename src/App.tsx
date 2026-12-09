@@ -3,16 +3,12 @@ import { About } from './components/About'
 import { CornerBlooms } from './components/CornerBlooms'
 import { Header } from './components/Header'
 import { Projects } from './components/Projects'
-import { Showcase } from './components/Showcase'
 import { Stage } from './components/Stage'
 import { StageOrbits } from './components/StageOrbits'
 import { site } from './config/site'
-import { viewModeStore } from './lib/viewMode'
 import "./styles/main.scss";
 
 export default function App() {
-  const showcaseOpen = viewModeStore.use() === 'showcase'
-
   return (
     <>
       <Preloader />
@@ -31,7 +27,6 @@ export default function App() {
           <p className="script" aria-hidden>{site.tagline}</p>
           <About />
         </div>
-        {showcaseOpen && <Showcase expanded />}
       </main>
     </>
   )

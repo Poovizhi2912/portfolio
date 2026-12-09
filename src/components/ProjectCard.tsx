@@ -3,28 +3,15 @@ import type { Project } from '../config/site'
 import { ArrowIcon } from './Icons'
 import { ProjectThumb } from './ProjectThumb'
 
-export function ProjectCard({
-  project,
-  index,
-  selected,
-  onHover,
-}: {
-  project: Project
-  index: number
-  selected?: boolean
-  onHover?: (anchor: HTMLElement) => void
-}) {
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const external = !!project.url
   return (
     <li className="cardItem" style={{ '--i': index } as CSSProperties}>
       <a
-        className={`card${selected ? ' isActive' : ''}`}
-        href={project.url ?? `#project-${project.id}`}
-        onMouseEnter={(e) => onHover?.(e.currentTarget)}
-        onFocus={(e) => onHover?.(e.currentTarget)}
+        className="card"
+        href={project.url ?? '#projects'}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
-        {selected && <span className="showcaseSelected cardSelected">Selected</span>}
         <span className="cardThumb"><ProjectThumb project={project} /></span>
         <span className="cardText">
           <span className="cardTitle">{project.title}</span>

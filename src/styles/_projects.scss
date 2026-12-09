@@ -6,19 +6,11 @@
   flex-direction: column;
 }
 
-.projectsBody {
-  position: relative;
-  margin-top: clamp(10px, 1.6vh, 18px);
-}
-
 .cardList {
   display: flex;
   flex-direction: column;
   gap: clamp(8px, 1.5vh, 16px);
-}
-
-.cardList:has(.isActive) .cardItem:not(:has(.isActive)) .card {
-  opacity: 0.55;
+  margin-top: clamp(10px, 1.6vh, 18px);
 }
 
 .cardItem {
@@ -43,18 +35,11 @@
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), background 0.3s;
 
   &:hover,
-  &:focus-visible,
-  &.isActive {
+  &:focus-visible {
     transform: translateY(-3px);
     background: var(--surface-hover);
     box-shadow: var(--shadow-hover);
   }
-}
-
-.cardSelected {
-  top: 8px;
-  right: 10px;
-  z-index: 1;
 }
 
 .cardThumb {

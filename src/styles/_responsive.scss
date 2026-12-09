@@ -1,23 +1,5 @@
 /* ───────── Tablet (stacked: scene on top, content in two columns) ───────── */
 @media (max-width: 1099px) {
-  .showcaseWrap--expanded .showGrid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
-  }
-
-  .showcaseBody {
-    min-height: 0;
-  }
-
-  .detailCard {
-    position: relative;
-    left: auto;
-    top: auto;
-    transform: none;
-    width: 100%;
-    margin-top: 20px;
-    animation-name: rise;
-  }
-
   .orbitPill--status {
     left: 6%;
     top: 62%;

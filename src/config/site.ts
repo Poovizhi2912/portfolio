@@ -8,7 +8,7 @@ export interface Project {
   id: string
   title: string
   description: string
-  /** External destination. When omitted the card scrolls to its entry in the showcase section. */
+  /** External destination. When omitted the card links to #projects. */
   url?: string
   /** Optional thumbnail image (path under /public or absolute URL). A generated illustration is used otherwise. */
   image?: string
@@ -40,7 +40,7 @@ export const site = {
     linkedin: (env.VITE_LINKEDIN_URL as string | undefined) || 'https://www.linkedin.com/feed/',
     profile: (env.VITE_PROFILE_URL as string | undefined) || 'https://dribbble.com/',
   },
-  /** Set to an external URL to make "VIEW ALL PROJECTS" leave the page; otherwise it opens the in-page showcase. */
+  /** Set to an external URL for "View all projects"; otherwise it links to #projects. */
   allProjectsUrl: undefined as string | undefined,
 } as const
 
