@@ -108,13 +108,20 @@
   transform: translateX(3px);
 }
 
+button.touch {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
 .touch--outline {
   gap: 12px;
   padding: 10px 20px;
   font-size: 16px;
-  background: color-mix(in srgb, var(--surface) 50%, transparent);
-  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-  box-shadow: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
 
   &:hover,
   &:focus-visible {
@@ -131,15 +138,32 @@
   transition: color 0.3s, transform 0.35s var(--ease);
 }
 
+.touchIcon-resume {
+  height: 30px ;
+  width:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius: 50%;
+  background: var(--arrow-bg);
+  color: var(--arrow-fg);
+  transition: transform 0.4s var(--ease);
+}
+
+.touchIcon-resume:hover {
+  transform: translateY(-2px);
+}
+
 .touch--outline:hover .touchIcon,
 .touch--outline:focus-visible .touchIcon {
   color: var(--accent-text);
   transform: translate(2px, -1px);
+
 }
 
 .socials {
   // margin-top: auto;
-  padding-top: clamp(28px, 6vh, 56px);
+  padding-top: clamp(2px, 6vh, 25px);
   display: flex;
   gap: 28px;
   padding-left: 4px;

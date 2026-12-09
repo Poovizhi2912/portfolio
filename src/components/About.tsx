@@ -1,9 +1,12 @@
+import { useState } from 'react'
 import { site } from '../config/site'
 import { ArrowIcon, CodeIcon, CubeIcon, ExternalLinkIcon, GithubIcon, LinkedinIcon, MailIcon, PaletteIcon } from './Icons'
+import { ResumeModal } from './ResumeModal'
 
 const icons = { code: CodeIcon, cube: CubeIcon, palette: PaletteIcon }
 
 export function About() {
+  const [resumeOpen, setResumeOpen] = useState(false)
   const mail = `mailto:${site.contact.email}?subject=${encodeURIComponent(site.contact.subject)}`
   return (
     <section id="about" className="about" aria-labelledby="about-title">
@@ -29,17 +32,12 @@ export function About() {
           <span>Get in touch</span>
           <span className="touchArrow" aria-hidden><ArrowIcon width={18} height={18} /></span>
         </a>
-        <a
-          className="touch touch--outline"
-          href={site.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <button type="button" className="touch touch--outline" onClick={() => setResumeOpen(true)}>
           <span>View resume</span>
-          <span className="touchIcon" aria-hidden><ExternalLinkIcon width={18} height={18} /></span>
-          <span className="srOnly"> (opens in a new tab)</span>
-        </a>
+          <span className="touchIcon-resume" aria-hidden><ExternalLinkIcon width={18} height={18} /></span>
+        </button>
       </div>
+      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} src={site.resumeUrl} />
       <ul className="socials" aria-label="Social links">
         <li><a href={site.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><GithubIcon width={22} height={22} /></a></li>
         <li><a href={site.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><LinkedinIcon width={22} height={22} /></a></li>

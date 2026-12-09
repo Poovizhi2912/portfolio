@@ -93,6 +93,9 @@ export const ReactIcon = (p: P) => (
 export const ExternalLinkIcon = (p: P) => (
   <svg {...base(p)}><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
 )
+export const DownloadIcon = (p: P) => (
+  <svg {...base(p)}><path d="M12 4.5v9m0 0 3.5-3.5M12 13.5l-3.5-3.5M5 17.5h14" /></svg>
+)
 export const FlowerIcon = (p: P) => (
   <svg width={22} height={22} viewBox="-12 -12 24 24" aria-hidden focusable={false} {...p}>
     <g fill="currentColor">
